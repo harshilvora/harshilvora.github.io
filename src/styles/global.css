@@ -1,0 +1,103 @@
+/* Ink: a quiet, type-led editorial look for pages and essays.
+   Terminal: used only inside interactive demos (.term) and code blocks. */
+:root {
+  --bg: #eef1f5;
+  --fg: #111a2e;
+  --muted: #4d5972;
+  --line: #c5cddb;
+  --accent: #2a4bd7;
+  --bar: #9fb0d6;
+  --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --t-bg: #0e1726;
+  --t-panel: #142035;
+  --t-fg: #dfe6f1;
+  --t-muted: #8a99b3;
+  --t-line: #24344d;
+  --t-accent: #f0b429;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.65 var(--serif);
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 28px 24px 72px; }
+.prose { max-width: 68ch; }
+
+.site-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.site-nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-family: var(--sans); font-size: 15px; }
+.site-nav a:hover { color: var(--accent); }
+.site-nav .name { color: var(--fg); font-weight: 700; margin-left: 0; }
+
+h1, h2, h3 { line-height: 1.15; }
+h1 { font-size: clamp(34px, 6vw, 54px); letter-spacing: -0.01em; font-weight: 600; margin: 56px 0 18px; max-width: 20ch; }
+h2 { font-size: 24px; margin: 56px 0 10px; }
+h3 { font-size: 19px; margin: 32px 0 8px; }
+.lede { max-width: 62ch; color: var(--muted); font-size: 19px; line-height: 1.55; margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; font-family: var(--sans); }
+
+/* M-shaped skills chart */
+.m { display: flex; align-items: flex-end; gap: 8px; height: 230px; margin: 44px 0 6px; padding: 0; }
+.m .c { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.m .c i { display: block; height: calc(var(--h) * 1.7px); background: var(--bar); transform-origin: bottom; animation: grow .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 50ms); }
+.m .c.deep i { background: var(--accent); }
+.m .c small { display: block; height: 36px; padding-top: 6px; font: 12px/1.2 var(--sans); color: var(--muted); }
+.m .c.deep small { color: var(--fg); font-weight: 600; }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .m .c i { animation: none; } }
+.cap { color: var(--muted); font: 13px var(--sans); margin: 0; }
+
+.m button.c {
+  all: unset;              /* drop the browser's button styles */
+  flex: 1;                 /* re-apply what .m .c needs */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  cursor: pointer;
+}
+.m button.c:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.m button.c:hover i { opacity: .8; }  /* hint that it's clickable */
+.m button.c[aria-pressed='true'] i { outline: 2px solid var(--fg); outline-offset: 2px; }
+.m button.c[aria-pressed='true'] small { color: var(--fg); font-weight: 600; }
+
+/* Row lists: work, writing, background */
+.row { display: grid; grid-template-columns: 150px 1fr; gap: 6px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.rows > .row:last-child { border-bottom: 1px solid var(--line); }
+.row .tag { color: var(--muted); font-style: italic; font-size: 15px; }
+.row .t { font-size: 19px; font-weight: 600; margin: 0 0 4px; }
+.row .t a { color: var(--fg); text-decoration: none; }
+.row .t a:hover { color: var(--accent); text-decoration: underline; }
+.row p { margin: 0; color: var(--muted); max-width: 64ch; }
+
+.site-footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font: 15px var(--sans); }
+.site-footer a { margin-right: 18px; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* Code blocks take the Terminal look */
+pre { background: var(--t-bg) !important; color: var(--t-fg); padding: 16px 18px; overflow-x: auto; font: 14px/1.5 var(--mono); border-radius: 0; }
+:not(pre) > code { font: 0.88em var(--mono); background: #dfe4ec; padding: 1px 5px; }
+
+/* Terminal surface for interactive demos */
+.term { background: var(--t-bg); color: var(--t-fg); font: 14px/1.5 var(--mono); padding: 20px; margin: 28px 0; }
+.term button, .term select { font: inherit; color: var(--t-fg); background: transparent; border: 1px solid var(--t-line); padding: 5px 10px; cursor: pointer; }
+.term button:hover:not(:disabled), .term select:hover { border-color: var(--t-accent); }
+.term button:disabled { opacity: .45; cursor: not-allowed; }
+.term button[aria-pressed='true'] { background: var(--t-accent); color: var(--t-bg); border-color: var(--t-accent); }
+.term button:focus-visible, .term select:focus-visible { outline: 2px solid var(--t-accent); }
+
+@media (max-width: 600px) {
+  .row { grid-template-columns: 1fr; }
+  .m { height: 200px; gap: 4px; }
+  .m .c small { font-size: 10px; }
+}
